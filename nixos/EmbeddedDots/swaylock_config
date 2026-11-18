@@ -1,14 +1,16 @@
-screenshots
+image=./windows-error.jpg
+scaling=fill
+
 effect-blur=7x5
 effect-vignette=0.2:0.2
 
 clock
 timestr=%H:%M
-datestr=%A, %d %B
+datestr=%a, %d %b
 
 indicator
-indicator-radius=100
-indicator-thickness=7
+indicator-radius=80
+indicator-thickness=5
 
 ring-color=89b4fa
 inside-color=31324488
@@ -23,7 +25,7 @@ inside-ver-color=31324488
 inside-wrong-color=31324488
 
 font=JetBrainsMono Nerd Font
-font-size=32
+font-size=20
 
 ignore-empty-password
 show-failed-attempts

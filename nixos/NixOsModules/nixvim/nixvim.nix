@@ -1,7 +1,6 @@
 { inputs, pkgs, ... }:
 
 {
-
   imports = [
     ./opts.nix
     ./plugins.nix

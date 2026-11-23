@@ -1,30 +1,41 @@
-{ pkgs, ... }:
-
 {
-  programs.niri.enable = true;
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 
-  environment.systemPackages = with pkgs; [
-    niri
-    xwayland-satellite
+let
+  cfg = config.my_wacom_module;
+in
+{
+  options.my_niri_module.enable = lib.mkEnableOption "my niri module";
+  config = lib.mkIf cfg.enable {
+    programs.niri.enable = true;
 
-    foot
-    fuzzel
-    waybar
-    mako
+    environment.systemPackages = with pkgs; [
+      niri
+      xwayland-satellite
 
-    wl-clipboard
-    grim
-    slurp
-    swaybg
+      foot
+      fuzzel
+      waybar
+      mako
 
-    swaylock-effects
-    awww
-    waypaper
+      wl-clipboard
+      grim
+      slurp
+      swaybg
 
-    playerctl
-    brightnessctl
-    pavucontrol
-  ];
+      swaylock-effects
+      awww
+      waypaper
 
+      playerctl
+      brightnessctl
+      pavucontrol
+    ];
+
+  };
 }
 

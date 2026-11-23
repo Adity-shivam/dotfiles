@@ -1,9 +1,6 @@
-image=./windows-error.jpg
+screenshots
 scaling=fill
-
-effect-blur=7x5
-effect-vignette=0.2:0.2
-
+effect-blur=3x3
 clock
 timestr=%H:%M
 datestr=%a, %d %b
@@ -12,8 +9,8 @@ indicator
 indicator-radius=80
 indicator-thickness=5
 
-ring-color=89b4fa
-inside-color=31324488
+ring-color=b4befe
+inside-color=45475a88
 key-hl-color=a6e3a1
 line-color=00000000
 separator-color=00000000
@@ -21,8 +18,8 @@ text-color=cdd6f4
 
 ring-ver-color=a6e3a1
 ring-wrong-color=f38ba8
-inside-ver-color=31324488
-inside-wrong-color=31324488
+inside-ver-color=45475a88
+inside-wrong-color=45475a88
 
 font=JetBrainsMono Nerd Font
 font-size=20

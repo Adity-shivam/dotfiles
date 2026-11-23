@@ -10,7 +10,8 @@ input {
         tap
         dwt
         scroll-method "two-finger"
-    }
+        // middle-emulation 
+  }
 
     mouse {
     }

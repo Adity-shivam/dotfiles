@@ -7,21 +7,34 @@
 
 # }
 
-{ pkgs, ... }: {
-  services.printing = {
-    enable = true;
-    drivers = [ pkgs.cups-filters ]; # Add extra drivers if required
-  };
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 
-  # For network printer discovery (IPP Everywhere / AirPrint)
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    openFirewall = true;
-  };
+let
+  cfg = config.my_wacom_module;
+in
+{
+  options.my_printing_module.enable = lib.mkEnableOption "my printing module";
+  config = lib.mkIf cfg.enable {
+    services.printing = {
+      enable = true;
+      drivers = [ pkgs.cups-filters ]; # Add extra drivers if required
+    };
 
-  environment.systemPackages = with pkgs; [
-    system-config-printer
-  ];
+    # For network printer discovery (IPP Everywhere / AirPrint)
+    services.avahi = {
+      enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
+    };
+
+    environment.systemPackages = with pkgs; [
+      system-config-printer
+    ];
+  };
 }
 

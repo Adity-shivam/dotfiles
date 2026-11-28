@@ -7,6 +7,10 @@
     ./zen-browser.nix
     ./waybar.nix
     ./gsettings.nix
+    ./NordVPN.nix
   ];
+
+  myypo.services.nordvpn.enable = true;
+
 }
 

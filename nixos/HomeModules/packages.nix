@@ -46,8 +46,15 @@
 
     mpv
 
-    ytmdesktop
+    # ytmdesktop
     pear-desktop
+
+    vlc
+    transmission_4-gtk
+
+    super-productivity
+    planify
+
   ];
 
 }

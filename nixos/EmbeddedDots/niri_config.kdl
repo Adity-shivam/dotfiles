@@ -63,8 +63,9 @@ layout {
     }
 }
 
-spawn-at-startup "waybar"
 spawn-at-startup "waypaper" "--restore" "--backend" "awww"
+spawn-at-startup "waybar"
+spawn-at-startup "swaync"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -175,6 +176,14 @@ binds {
 
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Mod+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Mod+Shift+L { quit; }
+
+    // Mod+0 { spawn "sh" "-c" "systemctl poweroff"; }
+    // Mod+Shift+0 { spawn "sh" "-c" "systemctl reboot"; }
+
+    // Mod+0 { spawn "sh" "-c" "printf 'Power off\\nCancel' | fuzzel --dmenu | grep -qx 'Power off' && systemctl poweroff"; }
+    // Mod+Shift+0 { spawn "sh" "-c" "printf 'Reboot\\nCancel' | fuzzel --dmenu | grep -qx 'Reboot' && systemctl reboot"; }
+    Mod+Escape {spawn "sh" "-c" "choice=$(printf '%s\\n' 'Cancel' 'Power off' 'Logout' 'Reboot' 'Lock' 'Suspend' | fuzzel --dmenu --prompt='Session: '); case $choice in 'Power off') systemctl poweroff ;; 'Logout') niri msg action quit ;; 'Reboot') systemctl reboot ;; 'Lock') swaylock ;; 'Suspend') systemctl suspend ;; esac";}
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -444,7 +453,7 @@ binds {
     // The quit action will show a confirmation dialog to avoid accidental exits.
     // Mod+Shift+E { quit; }
     // Ctrl+Alt+Delete { quit; }
-    Mod+Shift+L { quit; }
+    // Mod+Shift+L { quit; }
 
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.

@@ -38,6 +38,7 @@
       clock = {
         format = "{:%a %d %b  %H:%M}";
         tooltip = false;
+        on-click = "swaync-client -t";
       };
 
       backlight = {

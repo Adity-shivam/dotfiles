@@ -57,6 +57,9 @@ in
         cat = "bat --style=plain --paging=never";
 
         matlab = "~/Projects/Matlab_FHS/matlab_script";
+
+        vpn = "sudo ${pkgs.openvpn}/bin/openvpn --config ~/Projects/NordVPN/at204.nordvpn.com.udp_2.6.ovpn --auth-user-pass ~/Projects/NordVPN/nord-creds.txt";
+
       };
     };
 

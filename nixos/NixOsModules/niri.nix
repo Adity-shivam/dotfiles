@@ -20,7 +20,9 @@ in
       foot
       fuzzel
       waybar
-      mako
+
+      # mako
+      swaynotificationcenter
 
       wl-clipboard
       grim
